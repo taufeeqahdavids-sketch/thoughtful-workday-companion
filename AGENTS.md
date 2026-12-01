@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All AI calls go through the server route src/routes/api/ai.ts (plain-text stream); prompts live in src/lib/prompts.server.ts so they never reach the browser.
+- Tool pages share src/components/app/ToolPage.tsx (form fields + editable Markdown output + disclaimer); add new tools by config, not new UI.
+- Chat history is kept in page state only (no persistence requested); the full history is sent on every turn.
